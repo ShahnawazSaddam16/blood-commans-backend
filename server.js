@@ -9,6 +9,7 @@ const bloodRequestRoutes = require("./src/routes/blood-requestRoutes");
 const HospitalLoginRoutes = require("./src/routes/HospitalRoutes/hospital-loginRoutes");
 const HospitalbloodRequestRoutes = require("./src/routes/HospitalRoutes/blood-requestRoutes");
 const BloodBankLoginRoutes = require("./src/routes/BloodBankRoutes/loginRoutes");
+const BloodBankInventoryRoutes = require("./src/routes/BloodBankRoutes/InventoryRoutes");
 
 dotenv.config();
 
@@ -39,6 +40,7 @@ app.use("/api/blood-requests", bloodRequestRoutes);
 app.use("/api/hospital-auth", HospitalLoginRoutes);
 app.use("/api/hospital-blood-request", HospitalbloodRequestRoutes);
 app.use("/api/bloodbank-auth", BloodBankLoginRoutes);
+app.use("/api/bloodbank-inventory", BloodBankInventoryRoutes);
 
 // Mongoose connect
 dbConnection();
