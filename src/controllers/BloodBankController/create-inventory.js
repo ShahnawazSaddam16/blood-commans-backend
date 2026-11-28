@@ -21,11 +21,10 @@ const CreateInventory = async(req,res)=>{
         }
 
         const selectedComponent = component || "Whole Blood";
-        const collected = collectionDate ? new Date(collectionDate) : new Date();
 
         let expiry = expiryDate ? new Date(expiryDate) : null;
         if (!expiry) {
-            expiry = new Date(collected);
+            expiry = new Date();
             expiry.setDate(expiry.getDate() + (SHELF_LIFE_DAYS[selectedComponent] || 35));
         }
 
