@@ -8,6 +8,10 @@ const bloodInventorySchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    bloodbankname: {
+      type:String,
+      required: true
+    },
     bloodType: {
       type: String,
       required: true,

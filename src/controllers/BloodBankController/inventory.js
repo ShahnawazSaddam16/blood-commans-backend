@@ -29,6 +29,7 @@ const CreateInventory = async(req,res)=>{
         }
 
         const inventory = await BloodInventory.create({
+            bloodbankname: req.bloodbank.bloodbankname,
             bloodbank: req.bloodbank.id,
             bloodType,
             component: selectedComponent,
@@ -78,4 +79,35 @@ const DeleteInventory = async(req,res)=>{
     }
 }
 
-module.exports = {CreateInventory, GetInventory, DeleteInventory};
+const GetInventoryForHospitals = async(req,res)=>{
+    try{
+        const BLOOD_TYPES = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+
+        const inventory = await BloodInventory.find().sort({ createdAt: -1 });
+
+        const grouped = await BloodInventory.aggregate([
+            { $match: { units: { $gt: 0 }, expiryDate: { $gt: new Date() } } },
+            { $group: { _id: "$bloodType", totalUnits: { $sum: "$units" } } },
+        ]);
+
+        const totals = BLOOD_TYPES.reduce((acc, type) => {
+            acc[type] = 0;
+            return acc;
+        }, {});
+
+        grouped.forEach((item) => {
+            if (item._id in totals) {
+                totals[item._id] = item.totalUnits;
+            }
+        });
+
+        const overallUnits = Object.values(totals).reduce((sum, value) => sum + value, 0);
+
+        return res.status(200).json({ success: true, inventory, totals, overallUnits });
+    }catch(error){
+        console.error("Failed to fetch inventory for hospitals", error.message);
+        return res.status(500).json({ success: false, message: "Server error" });
+    }
+}
+
+module.exports = {CreateInventory, GetInventory, DeleteInventory, GetInventoryForHospitals};
