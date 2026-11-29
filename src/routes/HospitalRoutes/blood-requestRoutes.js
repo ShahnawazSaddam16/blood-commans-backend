@@ -8,7 +8,6 @@ const {
   EditRequest,
   UpdateRequestStatus,
   DeleteRequest,
-  AllHospitalRequest,
   DeleteRequestsByStatus,
 } = require("../../controllers/HospitalControllers/handlingBlood-request");
 const {
@@ -52,7 +51,6 @@ router.get(
   validate({ params: idParamsSchema }),
   GetRequestById,
 );
-router.get("/all-hospital-request", limiter, HospitalMiddleware, AllHospitalRequest);
 router.put(
   "/edit-blood-request/:id",
   limiter,

@@ -1,6 +1,4 @@
 const BloodRequests = require("../../models/blood-request");
-const HospitalBloodRequests = require("../../models/hospital-blood-request");
-
 
 const STATUSES = [
   "pending",
@@ -324,21 +322,11 @@ const DeleteRequestsByStatus = async (req, res) => {
   }
 };
 
-const AllHospitalRequest = async(req,res)=>{
-  try{
-    const allrequest = await HospitalBloodRequests.find().sort({createdAt:-1});
-    return res.status(200).json({success: true, allrequest});
-  } catch(err){
-    return res.status(500).json({success: false, message: err});
-  }
-}
-
 module.exports = {
   GetAllRequests,
   GetRequestById,
   EditRequest,
   UpdateRequestStatus,
-  AllHospitalRequest,
   DeleteRequest,
   DeleteRequestsByStatus,
 };
