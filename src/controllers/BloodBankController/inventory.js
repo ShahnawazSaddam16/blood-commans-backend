@@ -8,6 +8,10 @@ const SHELF_LIFE_DAYS = {
   Plasma: 365,
 };
 
+const DeleteExpiredInventory = async () => {
+    await BloodInventory.deleteMany({ expiryDate: { $lte: new Date() } });
+};
+
 const CreateInventory = async(req,res)=>{
     try{
         const { bloodType, component, units, expiryDate } = req.body;
@@ -49,6 +53,8 @@ const CreateInventory = async(req,res)=>{
 
 const GetInventory = async(req,res)=>{
     try{
+        await DeleteExpiredInventory();
+
         const inventory = await BloodInventory.find({ bloodbank: req.bloodbank.id });
 
         return res.status(200).json({ success: true, inventory });
@@ -81,6 +87,8 @@ const DeleteInventory = async(req,res)=>{
 
 const GetInventoryForHospitals = async(req,res)=>{
     try{
+        await DeleteExpiredInventory();
+
         const BLOOD_TYPES = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
         const inventory = await BloodInventory.find().sort({ createdAt: -1 });
