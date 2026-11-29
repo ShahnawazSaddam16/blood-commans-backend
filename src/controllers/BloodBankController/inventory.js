@@ -46,5 +46,36 @@ const CreateInventory = async(req,res)=>{
     }
 }
 
+const GetInventory = async(req,res)=>{
+    try{
+        const inventory = await BloodInventory.find({ bloodbank: req.bloodbank.id });
 
-module.exports = {CreateInventory};
+        return res.status(200).json({ success: true, inventory });
+    }catch(error){
+        console.error("Failed to fetch inventory", error.message);
+        return res.status(500).json({ success: false, message: "Server error" });
+    }
+}
+
+const DeleteInventory = async(req,res)=>{
+    try{
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ success: false, message: "Invalid inventory id" });
+        }
+
+        const inventory = await BloodInventory.findOneAndDelete({ _id: id, bloodbank: req.bloodbank.id });
+
+        if (!inventory) {
+            return res.status(404).json({ success: false, message: "Inventory not found" });
+        }
+
+        return res.status(200).json({ success: true, message: "Inventory deleted" });
+    }catch(error){
+        console.error("Failed to delete inventory", error.message);
+        return res.status(500).json({ success: false, message: "Server error" });
+    }
+}
+
+module.exports = {CreateInventory, GetInventory, DeleteInventory};
