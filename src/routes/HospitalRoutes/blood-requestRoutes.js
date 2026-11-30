@@ -10,6 +10,7 @@ const {
   DeleteRequest,
   DeleteRequestsByStatus,
 } = require("../../controllers/HospitalControllers/handlingBlood-request");
+
 const {
   CreateMyRequest,
   GetPublicRequests,
@@ -17,7 +18,9 @@ const {
   UpdateMyRequest,
   DeleteMyRequest,
 } = require("../../controllers/HospitalControllers/hospital-blood-request");
+
 const validate = require("../../middleware/validate");
+
 const {
   idParamsSchema,
   publicBloodRequestQuerySchema,
@@ -29,6 +32,8 @@ const {
   updateBloodStatusSchema,
   deleteStatusParamsSchema,
 } = require("../../middleware/validationSchemas");
+
+const {AllStats} = require("../../controllers/HospitalControllers/Stats");
 
 router.get("/all-blood-requests", limiter, HospitalMiddleware, validate({ query: allBloodRequestQuerySchema }), GetAllRequests);
 router.delete("/delete-status/bulk/:status", limiter, HospitalMiddleware, validate({ params: deleteStatusParamsSchema }), DeleteRequestsByStatus);
@@ -42,5 +47,7 @@ router.post("/create-my-blood-request", limiter, HospitalMiddleware, validate({ 
 router.get("/my-blood-requests", limiter, HospitalMiddleware, validate({ query: hospitalMyRequestQuerySchema }), GetMyRequests);
 router.put("/edit-my-blood-request/:id", limiter, HospitalMiddleware, validate({ params: idParamsSchema, body: updateHospitalBloodRequestSchema }), UpdateMyRequest);
 router.delete("/delete-my-blood-request/:id", limiter, HospitalMiddleware, validate({ params: idParamsSchema }), DeleteMyRequest);
+
+router.get("/stats", limiter, HospitalMiddleware, AllStats);
 
 module.exports = router;
