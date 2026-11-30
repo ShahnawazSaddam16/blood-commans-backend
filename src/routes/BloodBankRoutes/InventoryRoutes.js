@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const limiter = require("../../utils/limiter");
 const BloodBankMiddleware = require("../../middleware/BloodBankMiddleware");
-const HospitalMiddleware = require("../../middleware/HospitalMiddlware");
+const HospitalMiddleware = require("../../middleware/HospitalMiddleware");
 const {CreateInventory, GetInventory, DeleteInventory, GetInventoryForHospitals, UpdateInventory} = require("../../controllers/BloodBankController/inventory");
 
 router.post("/create-inventory", limiter, BloodBankMiddleware, CreateInventory);
