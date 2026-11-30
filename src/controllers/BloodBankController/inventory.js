@@ -64,6 +64,74 @@ const GetInventory = async(req,res)=>{
     }
 }
 
+const UpdateInventory = async(req,res)=>{
+    try{
+        const { id } = req.params;
+        const { bloodType, component, units, operation, expiryDate } = req.body;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ success: false, message: "Invalid inventory id" });
+        }
+
+        const inventory = await BloodInventory.findOne({ _id: id, bloodbank: req.bloodbank.id });
+
+        if (!inventory) {
+            return res.status(404).json({ success: false, message: "Inventory not found" });
+        }
+
+        if (units !== undefined) {
+            const amount = Number(units);
+
+            if (Number.isNaN(amount) || amount < 0) {
+                return res.status(400).json({ success: false, message: "Units must be a valid positive number" });
+            }
+
+            const mode = operation || "set";
+
+            if (mode === "add") {
+                inventory.units += amount;
+            } else if (mode === "subtract") {
+                if (amount > inventory.units) {
+                    return res.status(400).json({ success: false, message: "Not enough units available to subtract" });
+                }
+                inventory.units -= amount;
+            } else if (mode === "set") {
+                inventory.units = amount;
+            } else {
+                return res.status(400).json({ success: false, message: "Operation must be add, subtract or set" });
+            }
+        }
+
+        if (bloodType) {
+            inventory.bloodType = bloodType;
+        }
+
+        if (component) {
+            inventory.component = component;
+        }
+
+        if (expiryDate) {
+            const expiry = new Date(expiryDate);
+
+            if (Number.isNaN(expiry.getTime())) {
+                return res.status(400).json({ success: false, message: "Invalid expiry date" });
+            }
+
+            inventory.expiryDate = expiry;
+        }
+
+        await inventory.save();
+
+        return res.status(200).json({ success: true, message: "Inventory updated", inventory });
+    }catch(error){
+        if (error.name === "ValidationError") {
+            return res.status(400).json({ success: false, message: error.message });
+        }
+        console.error("Failed to update inventory", error.message);
+        return res.status(500).json({ success: false, message: "Server error" });
+    }
+}
+
 const DeleteInventory = async(req,res)=>{
     try{
         const { id } = req.params;
@@ -118,4 +186,4 @@ const GetInventoryForHospitals = async(req,res)=>{
     }
 }
 
-module.exports = {CreateInventory, GetInventory, DeleteInventory, GetInventoryForHospitals};
+module.exports = {CreateInventory, GetInventory, UpdateInventory, DeleteInventory, GetInventoryForHospitals};
