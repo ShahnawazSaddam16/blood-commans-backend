@@ -33,7 +33,7 @@ const {
   deleteStatusParamsSchema,
 } = require("../../middleware/validationSchemas");
 
-const {AllStats} = require("../../controllers/HospitalControllers/Stats");
+const {AllStats} = require("../../controllers/HospitalControllers/stats");
 
 router.get("/all-blood-requests", limiter, HospitalMiddleware, validate({ query: allBloodRequestQuerySchema }), GetAllRequests);
 router.delete("/delete-status/bulk/:status", limiter, HospitalMiddleware, validate({ params: deleteStatusParamsSchema }), DeleteRequestsByStatus);
