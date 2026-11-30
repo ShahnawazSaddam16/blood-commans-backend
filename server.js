@@ -9,7 +9,7 @@ const bloodRequestRoutes = require("./src/routes/blood-requestRoutes");
 const HospitalLoginRoutes = require("./src/routes/HospitalRoutes/hospital-loginRoutes");
 const HospitalbloodRequestRoutes = require("./src/routes/HospitalRoutes/blood-requestRoutes");
 const BloodBankLoginRoutes = require("./src/routes/BloodBankRoutes/loginRoutes");
-const BloodBankInventoryRoutes = require("./src/routes/BloodBankRoutes/InventoryRoutes");
+const BloodBankInventoryRoutes = require("./src/routes/BloodBankRoutes/inventoryRoutes");
 
 dotenv.config();
 
