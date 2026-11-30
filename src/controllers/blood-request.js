@@ -116,20 +116,38 @@ const GetRememberedInfo = async (req, res) => {
   }
 };
 
+
 const GetAllBloodRequests = async (req, res) => {
   try {
-    const requests = await BloodRequests.find({
-      status: { $ne: "accepted" },
-    }).sort({ createdAt: -1 });
+    const LIMIT = 100;
 
-    return res
-      .status(200)
-      .json({ success: true, count: requests.length, data: requests });
+    const filter = {
+      status: { $ne: "accepted" },
+    };
+
+    const [totalCount, requests] = await Promise.all([
+      BloodRequests.countDocuments(filter),
+
+      BloodRequests.find(filter)
+        .sort({ createdAt: -1 })
+        .limit(LIMIT)
+        .lean(),
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      count: totalCount,
+      dataLength: requests.length,
+      data: requests,
+    });
   } catch (error) {
-    return res
-      .status(500)
-      .json({ success: false, message: "Server error", error: error.message });
+    return res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
+
 
 module.exports = { GenerateRequest, GetRememberedInfo, GetAllBloodRequests };
