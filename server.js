@@ -14,7 +14,7 @@ const BloodBankInventoryRoutes = require("./src/routes/BloodBankRoutes/inventory
 dotenv.config();
 
 const app = express();
-const Port = process.env.PORT;
+const Port = process.env.PORT || 5020;
 
 // Middleware
 app.use(helmet());
