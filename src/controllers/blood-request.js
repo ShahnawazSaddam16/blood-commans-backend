@@ -115,11 +115,10 @@ const GetRememberedInfo = async (req, res) => {
       .json({ success: false, message: "Server error", error: error.message });
   }
 };
-
 const GetAllBloodRequests = async (req, res) => {
   try {
     const requests = await BloodRequests.find({
-      status: { $ne: "accepted" },
+      status: "pending",
     }).sort({ createdAt: -1 });
 
     return res
